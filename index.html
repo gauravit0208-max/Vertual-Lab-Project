@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EV On-Board Charger 3D Virtual Lab</title>
+<meta name="claude:search" content="A virtual lab for testing electric vehicle on-board charger topologies under grid variations. Has theory, quizzes, procedure and an interactive 3D charger simulation with sag, swell, harmonics and interruption.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#17212b;--link:#2b6f9f;--acc:#f46a10;--line:#dde3e8;--soft:#f3f6f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10171e;--fg:#e4ebf0;--link:#74bce8;--line:#2a3844;--soft:#18232d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10171e;--fg:#e4ebf0;--link:#74bce8;--line:#2a3844;--soft:#18232d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:12px 18px;border-bottom:8px solid var(--acc)}
+header b{font-size:1.35rem;color:var(--link)}
+button,select{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--fg);cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.crumb{padding:12px 18px;color:var(--link);font-size:1.15rem}
+.wrap{display:flex;align-items:flex-start}
+nav{width:160px;flex:none;border-right:1px solid var(--line);padding:0 18px}
+nav a{display:block;padding:11px 0;color:var(--link);font-weight:600;text-decoration:none}nav a.on{color:var(--acc)}
+.shut nav{display:none}
+main{flex:1;min-width:0;padding:0 20px 40px}
+h1{margin:0 0 12px;text-align:right;color:var(--link);font-size:1.6rem;border-bottom:1px solid var(--line);padding-bottom:8px}
+section{display:none}section.on{display:block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
+#stage{height:min(62vh,520px);min-height:320px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1d4260,#07121c);touch-action:none;cursor:grab}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+label{flex:1;min-width:180px}input[type=range]{width:100%;accent-color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stats div{background:var(--soft);padding:8px 12px;font-size:.82rem}.stats b{display:block;font-size:1.3rem}
+canvas.g{width:100%;height:170px;background:#07121c;border-radius:8px;margin-top:10px}
+fieldset{border:0;border-bottom:1px solid var(--line);padding:10px 0}fieldset label{display:block}
+textarea{width:100%;height:110px;background:var(--soft);color:var(--fg);border:1px solid var(--line);padding:8px;font:inherit}
+@media(max-width:640px){.wrap{display:block}nav{width:auto;display:flex;overflow-x:auto;gap:18px;border:0}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Menu">☰</button><b>⚡ EV Virtual Lab</b></header>
+<div class="crumb">Electrical Engineering › Power Electronics › Experiments</div>
+<div class="wrap">
+<nav id="nav"></nav>
+<main>
+<h1>Testing of EV OBC Topologies under Grid Variations</h1>
+
+<section id="aim"><p>To test Electric Vehicle On-Board Charger (OBC) topologies under grid voltage and frequency variation, sag, swell, harmonics and interruption, and to study input current, power factor, THD, efficiency and protection response.</p></section>
+
+<section id="theory">
+<p>An OBC converts AC grid power into controlled DC power for the traction battery. A two-stage OBC has these blocks: AC grid → EMI filter → rectifier / PFC → DC-link capacitor → isolated DC–DC converter → battery (BMS).</p>
+<div class="scroll"><table><tr><th>Topology</th><th>Advantage</th><th>Testing focus</th></tr>
+<tr><td>Bridge + boost PFC</td><td>Simple, mature</td><td>Bridge loss, PF, THD, ripple</td></tr>
+<tr><td>Bridgeless PFC</td><td>Lower conduction loss</td><td>EMI, common-mode current</td></tr>
+<tr><td>LLC DC–DC</td><td>Soft switching</td><td>Gain range, temperature</td></tr>
+<tr><td>PSFB DC–DC</td><td>Good power handling</td><td>Switch stress, transformer current</td></tr>
+<tr><td>DAB DC–DC</td><td>Bidirectional</td><td>Power reversal, circulating current</td></tr></table></div>
+<p>Power factor: PF = P / S<br>Efficiency: η = (P<sub>out</sub> / P<sub>in</sub>) × 100%<br>Current THD = √(I₂² + I₃² + …) / I₁ × 100%<br>Input current: I = P<sub>in</sub> / (V × PF)</p></section>
+
+<section id="pretest"></section>
+
+<section id="procedure"><ol>
+<li>Open Simulation and select a topology.</li><li>Set 230 V, 50 Hz and 3 kW. Press “Record reading” for the baseline.</li>
+<li>Change one variable at a time (voltage, frequency or power) and record each reading.</li>
+<li>Apply sag, swell, harmonics and interruption. Record while the event is active.</li>
+<li>Compare topologies at the same grid condition and power.</li></ol>
+<p>Real hardware testing involves hazardous voltage and must be done only by trained persons with rated probes, protective earth and emergency stop.</p></section>
+
+<section id="simulation">
+<div class="row"><select id="topo" aria-label="Topology"><option>Boost PFC + LLC</option><option>Bridgeless PFC + LLC</option><option>Boost PFC + PSFB</option><option>Bridgeless PFC + DAB</option></select><button id="spin" class="on">Auto rotate</button><span>Drag to rotate, scroll to zoom, tap a block.</span></div>
+<div id="stage"></div>
+<p id="info" aria-live="polite">Tap any 3D block to see its function.</p>
+<div class="row"><label>Grid voltage: <b id="vl"></b><input id="v" type="range" min="160" max="260" value="230"></label>
+<label>Frequency: <b id="fl"></b><input id="f" type="range" min="47" max="63" step="0.5" value="50"></label>
+<label>Charging power: <b id="pl"></b><input id="p" type="range" min="1" max="3.3" step="0.1" value="3"></label></div>
+<div class="row" id="ev"></div>
+<div class="stats" id="stats"></div>
+<canvas class="g" id="wave" width="900" height="170"></canvas>
+<small>Orange: grid voltage. Cyan: input current (slowed for viewing).</small>
+<div class="row"><button id="rec">Record reading</button><button id="clr">Clear table</button></div>
+<div class="scroll"><table id="log"></table></div>
+<p><small>All values come from a simplified educational model (14 A input limit, 400 V regulated DC link, assumed efficiency, PF and THD). They are not laboratory measurements or a topology ranking.</small></p></section>
+
+<section id="posttest"></section>
+
+<section id="references"><ol><li>Erickson and Maksimović, <i>Fundamentals of Power Electronics</i>, Springer.</li><li>Mohan, Undeland and Robbins, <i>Power Electronics</i>, Wiley.</li><li>M. H. Rashid, <i>Power Electronics</i>, Pearson.</li><li>IEC 61851 series, EV conductive charging system.</li><li>IEC 61000 series, Electromagnetic compatibility.</li><li>ISO 17409 and ISO 15118 series.</li></ol></section>
+
+<section id="feedback"><p>Write your feedback. It is saved only in this browser and is not sent to anyone.</p><textarea id="fb" aria-label="Feedback"></textarea><button id="save">Save feedback</button> <span id="saved"></span></section>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=['aim','theory','pretest','procedure','simulation','posttest','references','feedback'];
+$('nav').innerHTML=tabs.map(t=>`<a href="#${t}">${t[0].toUpperCase()+t.slice(1)}</a>`).join('');
+function route(){const h=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'aim';
+tabs.forEach((t,i)=>{$(t).classList.toggle('on',t==h);$('nav').children[i].classList.toggle('on',t==h)});if(h=='simulation')resize()}
+$('menu').onclick=()=>document.body.classList.toggle('shut');
+
+// quizzes: first option is correct, shown rotated
+function quiz(id,Q){Q.forEach((q,i)=>{const o=q.slice(1),k=(i+1)%3;const r=o.slice(k).concat(o.slice(0,k));
+$(id).insertAdjacentHTML('beforeend',`<fieldset><b>${i+1}. ${q[0]}</b>${r.map(a=>`<label><input type="radio" name="${id+i}" data-c="${+(a==o[0])}"> ${a}</label>`).join('')}</fieldset>`)});
+$(id).insertAdjacentHTML('beforeend','<p><button>Check answers</button> <b></b></p>');
+const b=$(id).querySelector('button');b.onclick=()=>b.nextElementSibling.textContent=`Score: ${$(id).querySelectorAll('[data-c="1"]:checked').length} / ${Q.length}`}
+quiz('pretest',[['What does an OBC do?','Converts AC to DC to charge the battery','Drives the motor','Cools the battery'],['PFC stands for','Power factor correction','Pulse frequency control','Primary fuse circuit'],['A voltage sag is','A temporary fall in RMS voltage','A rise in frequency','A permanent overvoltage'],['Isolation in an OBC is provided by','A high-frequency transformer','The EMI capacitor','A diode bridge']]);
+quiz('posttest',[['At constant power, if grid voltage falls, input current','Increases','Decreases','Becomes zero'],['Which converter easily supports bidirectional flow?','DAB','Diode bridge','Boost with diode output'],['Bridgeless PFC mainly reduces','Conduction loss','Grid frequency','Battery capacity'],['After an interruption the OBC should','Restart only when conditions are valid','Restart without any check','Short the DC link']]);
+
+$('fb').value=(()=>{try{return localStorage.getItem('fb')||''}catch(e){return''}})();
+$('save').onclick=()=>{try{localStorage.setItem('fb',$('fb').value);$('saved').textContent='Saved'}catch(e){$('saved').textContent='Could not save in this browser'}};
+
+// model
+let event='Normal',until=0,S={},vdc=400;
+['Normal','Sag','Swell','Harmonics','Interruption'].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{event=n;until=n=='Normal'?0:Date.now()+6000;mark()};$('ev').appendChild(b)});
+function mark(){[...$('ev').children].forEach(b=>b.classList.toggle('on',b.textContent==event))}
+function model(){if(until&&Date.now()>until){event='Normal';until=0;mark()}
+const set=+$('v').value,f=+$('f').value,Pset=+$('p').value,t=$('topo').selectedIndex;
+const V=event=='Interruption'?0:set*(event=='Sag'?.7:event=='Swell'?1.15:1);
+const trip=V<150||V>275||f<47.5||f>62.5,h=event=='Harmonics';
+const load=Pset/3.3;
+let eff=[.94,.955,.93,.945][t]-.04*(load-.7)**2-(230-Math.min(V,230))*.0002-(h?.01:0);
+const pf=.995-.04*(1-load)-(h?.025:0),thd=3.5+4*(1-load)+(h?7:0)+Math.abs(f-(f<55?50:60))*.3;
+const P=trip?0:Math.min(Pset,V*14*pf*eff/1000),I=trip?0:P*1000/(eff*V*pf);
+vdc+=((V?400:0)-vdc)*(V?.2:.04);
+S={V,f,P,I,eff:trip?0:eff*100,pf:trip?0:pf,thd:trip?0:thd,T:35+(trip?0:P*1000*(1-eff)*.17+(h?4:0)),trip,h,
+status:trip?'Protection trip':P<Pset-.01?'Derating':'Charging'};
+$('vl').textContent=set+' V';$('fl').textContent=f+' Hz';$('pl').textContent=Pset+' kW';
+$('stats').innerHTML=[['Status',S.status],['Actual grid',V.toFixed(0)+' V'],['Input current',I.toFixed(1)+' A'],['Delivered power',P.toFixed(2)+' kW'],['Efficiency',S.eff.toFixed(1)+' %'],['Power factor',S.pf.toFixed(3)],['Current THD',S.thd.toFixed(1)+' %'],['DC link',vdc.toFixed(0)+' V'],['Temperature',S.T.toFixed(0)+' °C']].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('')}
+const head='<tr><th>Topology</th><th>Event</th><th>V</th><th>Hz</th><th>A</th><th>kW</th><th>η %</th><th>PF</th><th>THD %</th></tr>';
+$('log').innerHTML=head;$('clr').onclick=()=>$('log').innerHTML=head;
+$('rec').onclick=()=>$('log').insertAdjacentHTML('beforeend','<tr>'+[$('topo').value,event,S.V.toFixed(0),S.f,S.I.toFixed(1),S.P.toFixed(2),S.eff.toFixed(1),S.pf.toFixed(3),S.thd.toFixed(1)].map(x=>`<td>${x}</td>`).join('')+'</tr>');
+let ph=0;
+function wave(){const c=$('wave').getContext('2d');c.clearRect(0,0,900,170);ph+=.04;
+[['#ff9a3c',S.V/300*70,0],['#42e8ff',S.I/18*60,1]].forEach(([col,a,cur])=>{c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();
+for(let x=0;x<=900;x+=3){const w=x*S.f/2400-ph;let y=Math.sin(w);if(S.h)y+=.12*Math.sin(5*w)+.08*Math.sin(7*w);c.lineTo(x,85-a*y)}c.stroke()})}
+
+// 3D
+let R,scene,cam,rotY=-.35,rotX=.5,dist=21,auto=true,world,fill,screenMat;const parts=[],dots=[],glows=[];
+function resize(){if(!R)return;const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.45,roughness:.4},o));
+function add(g,m,x,y,z,p){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(p||world).add(o);return o}
+const box=(w,h,d,c,x,y,z,p,o)=>add(new THREE.BoxGeometry(w,h,d),mat(c,o),x,y,z,p);
+const cyl=(r,h,c,x,y,z,p)=>add(new THREE.CylinderGeometry(r,r,h,24),mat(c),x,y,z,p);
+function label(t,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.font='bold 44px sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(t,256,60);
+const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.position.set(x,y,z);s.scale.set(3.2,.6,1);world.add(s)}
+function block(name,x,color,info){const g=new THREE.Group();g.position.x=x;world.add(g);
+const base=box(2.2,.25,2.8,color,0,.12,0,g,{emissive:color,emissiveIntensity:.35});glows.push(base);box(2,.1,2.6,0x0f6b4a,0,.3,0,g);
+g.userData=name+': '+info;parts.push(g);label(name,x,3,0);return g}
+function build(){
+R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));$('stage').appendChild(R.domElement);
+scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(42,2,.1,200);world=new THREE.Group();scene.add(world);
+scene.add(new THREE.HemisphereLight(0xcfeaff,0x203040,1));const d=new THREE.DirectionalLight(0xffffff,.8);d.position.set(6,10,8);scene.add(d);
+const grid=new THREE.GridHelper(30,30,0x2f7fa8,0x173a52);world.add(grid);
+let g=block('AC Grid',-9,0xff8a30,'supplies single-phase AC; its voltage, frequency and distortion are varied.');
+cyl(.12,2.4,0x9aa7b0,0,1.5,0,g);[2.6,2.1].forEach(y=>{box(.12,.1,2,0x9aa7b0,0,y,0,g);[-.9,.9].forEach(z=>cyl(.1,.22,0x4fd0ff,0,y+.15,z,g))});
+g=block('EMI Filter',-6,0xb46cff,'attenuates conducted electromagnetic noise.');
+[-.6,.6].forEach(z=>{const t=add(new THREE.TorusGeometry(.45,.18,14,32),mat(0xd8823a),0,.95,z,g);t.rotation.y=.5});box(.5,.7,.4,0xf2c94c,.6,.7,0,g);
+g=block('PFC Stage',-3,0xff4f6d,'rectifies AC and shapes input current to follow grid voltage (boost or bridgeless).');
+for(let i=0;i<7;i++)box(.08,1,2,0xb8c4cc,-.65+i*.18,.9,0,g);[-.7,0,.7].forEach(z=>box(.25,.65,.45,0x151a20,.75,.7,z,g));
+g=block('DC Link',0,0x35c8ff,'capacitor bank that buffers energy and reduces ripple (about 400 V).');
+[-.5,.5].forEach(x=>[-.7,.1,.9].forEach(z=>{cyl(.33,1.3,0x1f5fbf,x,1,z,g);cyl(.3,.08,0xdfe6ea,x,1.69,z,g)}));
+g=block('Isolated DC-DC',3,0xffd23f,'LLC, PSFB or DAB with a high-frequency transformer for isolation and charge control.');
+box(1.5,1.4,1.3,0x39434d,0,1.05,0,g);box(1,.9,1.7,0xd8823a,0,1.05,0,g);box(1.7,.2,1.4,0x222a32,0,1.85,0,g);
+g=block('Battery + BMS',6.4,0x3ddc84,'traction battery charged under constant-current / constant-voltage control by the BMS.');
+box(2,1.5,2.4,0x9fd8ff,0,1.1,0,g,{transparent:true,opacity:.18,depthWrite:false});
+fill=new THREE.Group();fill.position.y=.38;g.add(fill);[-.6,0,.6].forEach(x=>[-.8,0,.8].forEach(z=>cyl(.25,1.35,0x3ddc84,x,.68,z,fill)));
+g=block('Electric Car',10,0x2f9bff,'the vehicle that carries the OBC and battery.');
+box(2,.65,3.8,0x1677d8,0,1,0,g);box(1.7,.65,2,0x9fd8ff,0,1.65,-.2,g,{transparent:true,opacity:.6});box(1.75,.1,1.5,0x1677d8,0,2,-.25,g);
+[-1,1].forEach(x=>[-1.25,1.25].forEach(z=>{cyl(.45,.3,0x0b0d10,x,.75,z,g).rotation.z=1.571;cyl(.2,.32,0xd5dde3,x,.75,z,g).rotation.z=1.571}));
+g=block('Controller',-1.5,0x8affc1,'senses voltage, current and temperature and trips protection on faults.');g.position.z=-4;
+screenMat=box(1.6,1,.15,0x3ddc84,0,1.2,0,g,{emissive:0x3ddc84,emissiveIntensity:.8}).material;
+const cable=new THREE.CatmullRomCurve3([-9,-6,-3,0,3,6.4,10].map((x,i)=>new THREE.Vector3(x,i%6?.55:.8,1.65)));
+add(new THREE.TubeGeometry(cable,120,.07,8),mat(0x445866),0,0,0);
+for(let i=0;i<30;i++)dots.push(add(new THREE.SphereGeometry(.14,10,10),new THREE.MeshBasicMaterial({color:0x42e8ff}),0,0,0));
+dots.curve=cable;
+const el=$('stage'),pts=new Map();let moved=0,gap=0;
+el.onpointerdown=e=>{pts.set(e.pointerId,e);moved=0;gap=0;el.setPointerCapture(e.pointerId)};
+el.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,e);
+if(pts.size==2){const [a,b]=[...pts.values()],n=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)zoom(dist*gap/n);gap=n;moved=9;return}
+const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.abs(dx)+Math.abs(dy);rotY+=dx*.008;rotX=Math.max(.1,Math.min(1.4,rotX+dy*.006))};
+el.onpointercancel=e=>pts.delete(e.pointerId);
+el.onpointerup=e=>{pts.delete(e.pointerId);if(moved>5)return;const r=el.getBoundingClientRect(),ray=new THREE.Raycaster();
+ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);
+let o=(ray.intersectObjects(parts,true)[0]||{}).object;while(o&&!o.userData.length)o=o.parent;if(o)$('info').textContent=o.userData};
+el.addEventListener('wheel',e=>{e.preventDefault();zoom(dist+e.deltaY*.015)},{passive:false});
+}
+function zoom(d){dist=Math.max(9,Math.min(45,d))}
+$('spin').onclick=()=>{auto=!auto;$('spin').classList.toggle('on',auto)};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('spin').click();
+try{build()}catch(e){R=null;$('stage').innerHTML='<p style="color:#fff;padding:20px">3D view could not start. The readings below still work. Try a browser with WebGL.</p>'}
+let T=0,flow=0;
+function loop(){requestAnimationFrame(loop);if(!$('simulation').classList.contains('on'))return;model();wave();if(!R)return;
+T+=.01;flow+=S.P*.0008;const col=S.trip?0xff3344:S.status=='Derating'||event!='Normal'?0xffb020:0x42e8ff;
+dots.forEach((d,i)=>{d.position.copy(dots.curve.getPointAt((i/30+flow)%1));d.material.color.setHex(col);d.visible=!S.trip});
+screenMat.color.setHex(col);screenMat.emissive.setHex(col);fill.scale.y=S.trip?fill.scale.y:.2+(T*S.P*.08)%.8;
+glows.forEach((g,i)=>g.material.emissiveIntensity=S.trip?.05:.3+.2*Math.sin(T*6-i));
+const a=rotY+(auto?Math.sin(T*.4)*.35:0),k=dist*Math.max(1,1.5/cam.aspect);
+cam.position.set(k*Math.sin(a)*Math.cos(rotX),k*Math.sin(rotX),k*Math.cos(a)*Math.cos(rotX));cam.lookAt(0,.8,0);R.render(scene,cam)}
+addEventListener('resize',resize);addEventListener('hashchange',route);mark();route();loop();
+</script>
+</body>
+</html>
